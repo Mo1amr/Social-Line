@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Social Line </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ✅ الهيدر -->
+  <header data-aos="fade-down">
+    <div class="container">
+      <div class="logo">Social Line</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="services.html">خدماتنا</a></li>
+          <li><a href="portfolio.html">أعمالنا</a></li>
+          <li><a href="pricing.html" class="active">الأسعار</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ✅ مقدمة -->
+  <section class="pricing-intro" data-aos="fade-up">
+    <div class="container">
+      <h1>خطط الأسعار</h1>
+      <p>اختر الباقة الأنسب لمشروعك، وابدأ مشوار النجاح معنا 🚀</p>
+    </div>
+  </section>
+
+  <!-- ✅ الباقات -->
+  <section class="pricing-plans">
+    <div class="container">
+
+      <!-- 🟡 باقة أساسية -->
+      <div class="plan" data-aos="fade-up">
+        <h3>الباقة الأساسية</h3>
+        <p class="price" data-price-egp="1500">1500 جنيه</p>
+        <ul>
+          <li>تصميم صفحة واحدة</li>
+          <li>هوية بسيطة</li>
+          <li>بوستات سوشيال ميديا (5)</li>
+          <li>دعم فني لمدة أسبوع</li>
+        </ul>
+        <a href="contact.html" class="btn">اطلب الآن</a>
+      </div>
+
+      <!-- 🔵 باقة متقدمة -->
+      <div class="plan featured" data-aos="zoom-in">
+        <h3>الباقة المتقدمة</h3>
+        <p class="price" data-price-egp="3500">3500 جنيه</p>
+        <ul>
+          <li>موقع كامل (5 صفحات)</li>
+          <li>تصميم احترافي للهوية</li>
+          <li>بوستات (15) + مونتاج فيديو</li>
+          <li>إعلانات ممولة بقيمة 500 جنيه</li>
+          <li>دعم فني شهر</li>
+        </ul>
+        <a href="contact.html" class="btn featured-btn">الأكثر طلبًا</a>
+      </div>
+
+      <!-- 🟢 باقة احترافية -->
+      <div class="plan" data-aos="fade-up" data-aos-delay="100">
+        <h3>الباقة الاحترافية</h3>
+        <p class="price" data-price-egp="7500">7500 جنيه</p>
+        <ul>
+          <li>موقع ديناميكي كامل</li>
+          <li>هوية متكاملة</li>
+          <li>تصميم + مونتاج + تصوير احترافي</li>
+          <li>إعلانات ممولة بـ 1500 جنيه</li>
+          <li>دعم فني 3 شهور</li>
+        </ul>
+        <a href="contact.html" class="btn">اطلب الباقة</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ✅ CTA -->
+  <section class="cta-modern" data-aos="zoom-in-up">
+    <div class="container">
+      <h2>محتاج باقة خاصة بمشروعك؟</h2>
+      <p>كلمنا وهنعمللك عرض خاص حسب احتياجك بالظبط</p>
+      <a href="contact.html" class="btn big">احصل على عرض مخصص</a>
+    </div>
+  </section>
+
+  <!-- ✅ الفوتر -->
+  <footer data-aos="fade-up">
+    <div class="container">
+      <p>© 2025 جميع الحقوق محفوظة لشركة التسويق</p>
+    </div>
+  </footer>
+
+  <!-- ✅ AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+  <!-- STart Js -->
+   <script>
+  async function convertPrices() {
+    try {
+      // 1. احصل على بيانات الدولة
+      const geo = await fetch('https://ipapi.co/json/').then(res => res.json());
+      const country = geo.country_name;
+      const currency = geo.currency || 'USD';
+
+      // لو الدولة مصر، سيب كل حاجة بالجنيه
+      if (currency === 'EGP') return;
+
+      // 2. احصل على سعر التحويل من EGP
+      const rateData = await fetch(`https://api.exchangerate.host/latest?base=EGP&symbols=${currency}`).then(res => res.json());
+      const rate = rateData.rates[currency];
+
+      // 3. حوّل الأسعار
+      document.querySelectorAll('.price').forEach(el => {
+        const egpValue = parseFloat(el.dataset.priceEgp);
+        const converted = egpValue * rate;
+        el.textContent = `${converted.toFixed(2)} ${currency} (${country})`;
+      });
+
+    } catch (err) {
+      console.error('تحويل العملة فشل:', err);
+    }
+  }
+
+  convertPrices();
+</script>
+
+  <!-- End Js -->
+</body>
+</html>

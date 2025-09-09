@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Social Line </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ✅ الهيدر -->
+  <header data-aos="fade-down">
+    <div class="container">
+      <div class="logo">Social Line</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="services.html">خدماتنا</a></li>
+          <li><a href="portfolio.html">أعمالنا</a></li>
+          <li><a href="pricing.html">الأسعار</a></li>
+          <li><a href="contact.html" class="active">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ✅ عنوان -->
+  <section class="contact-header" data-aos="fade-up">
+    <div class="container">
+      <h1>تواصل معنا</h1>
+      <p>راسلنا في أي وقت وسنرد عليك بأسرع ما يمكن 🚀</p>
+    </div>
+  </section>
+
+  <!-- ✅ نموذج التواصل -->
+<!-- ✅ نموذج + صورة في صف -->
+<section class="contact-split">
+  <div class="container">
+    <!-- 📷 الصورة -->
+    <div class="contact-image" data-aos="fade-left">
+      <img src="الصور/Screenshot (23).png" alt="تواصل معنا">
+    </div>
+
+    <!-- ✉️ النموذج -->
+    <div class="contact-form-side" data-aos="fade-right">
+      <h2>راسلنا الآن</h2>
+      <form id="contactForm">
+        <input type="text" name="name" placeholder="الاسم الكامل" required>
+        <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+        <input type="tel" name="phone" placeholder="رقم الهاتف">
+        <textarea name="message" placeholder="اكتب رسالتك هنا..." rows="5" required></textarea>
+        <button type="submit" class="btn">إرسال الرسالة</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ✅ وسائل تواصل إضافية -->
+  <section class="contact-links" data-aos="fade-up" data-aos-delay="200">
+    <div class="container">
+      <p>أو تواصل معنا مباشرة</p>
+      <a href="tel:+01149533949" class="btn small">📞 اتصل بنا</a>
+      <a href="https://wa.me/01149533949" class="btn small">💬 واتساب</a>
+    </div>
+  </section>
+
+  <!-- ✅ الفوتر -->
+  <footer data-aos="fade-up">
+    <div class="container">
+      <p>© 2025 جميع الحقوق محفوظة لشركة التسويق</p>
+    </div>
+  </footer>
+
+  <!-- ✅ AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+
+  <!-- ✅ JS للإرسال الوهمي فقط -->
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("تم إرسال رسالتك بنجاح! ✅");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
